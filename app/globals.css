@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0706;
+  --color-cream: #f5f2eb;
+  --color-ember: #ff9106;
+  --font-display: "Anton", sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", sans-serif;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ember);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .stage {
+    position: relative;
+  }
+  .slide {
+    position: relative;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+  }
+  .tint,
+  .dish {
+    position: absolute;
+    inset: 0;
+  }
+  .word,
+  .copy {
+    position: absolute;
+    inset-inline: 0;
+    text-align: center;
+  }
+  .word {
+    top: 14svh;
+    z-index: 1;
+  }
+  .dish {
+    z-index: 2;
+    transform-origin: 50% 200%;
+    pointer-events: none;
+  }
+  @media (max-aspect-ratio: 3/4) {
+    .word {
+      top: 56svh;
+    }
+  }
+  .plate {
+    position: relative;
+    width: min(92vw, 52svh);
+    aspect-ratio: 1;
+    margin: 11svh auto 0;
+  }
+  .copy {
+    bottom: 5svh;
+    z-index: 3;
+    padding-inline: 1.25rem;
+  }
+  .headline {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6svh, 4.5rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .cta {
+    display: inline-block;
+    border-radius: 9999px;
+    background: var(--color-ember);
+    color: var(--color-ink);
+    font-weight: 700;
+    padding: 1rem 2.25rem;
+    transition: transform 0.2s;
+  }
+  .cta:hover {
+    transform: scale(1.05);
+  }
+  .giant {
+    font-family: var(--font-display);
+    font-size: 25vw;
+    line-height: 1;
+    white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(rgb(255 145 6 / 0.38), rgb(255 145 6 / 0.03));
+    background-clip: text;
+    user-select: none;
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgb(255 145 6 / 0.4), rgb(142 27 18 / 0.22) 45%, transparent 68%);
+    filter: blur(30px);
+  }
+  .float-shadow {
+    filter: drop-shadow(0 35px 40px rgb(0 0 0 / 0.7));
+  }
+}
+
+/* On phones the platform's floating order button replaces the slide buttons. */
+@media (max-width: 639px) {
+  body:has(> div[style*="z-index: 2147483000"]) .copy {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  body:has(> div[style*="z-index: 2147483000"]) .copy .cta {
+    display: none;
+  }
+}
+
+.legal h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.legal p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 0.75);
+  overflow-wrap: anywhere;
+}
+.legal strong {
+  color: var(--color-cream);
+}
+.legal a {
+  color: var(--color-ember);
+  text-decoration: underline;
+}
+
+@media (max-width: 639px) and (max-height: 700px) {
+  .plate {
+    width: min(92vw, 44svh);
+  }
+  .word {
+    top: 49svh;
+  }
+}
+
+/* Phones held sideways: dish on the left, text on the right. */
+@media (orientation: landscape) and (max-height: 559px) {
+  .slide {
+    height: 100svh;
+    min-height: 0;
+  }
+  .dish {
+    right: 50%;
+  }
+  .plate {
+    width: min(44vw, 72svh);
+    margin-top: 18svh;
+  }
+  .word {
+    top: 40svh;
+    right: 50%;
+  }
+  .giant {
+    font-size: 12vw;
+  }
+  .copy {
+    left: 50%;
+    top: 22svh;
+    bottom: auto;
+  }
+  .headline {
+    font-size: 2rem;
+  }
+}
+
+/* The slides are layered into a pinned wheel only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .stage {
+    height: 100svh;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+}
